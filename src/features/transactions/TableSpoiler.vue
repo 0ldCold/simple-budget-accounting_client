@@ -60,11 +60,11 @@ const toggle = () => {
 
 <template>
   <div class="spoiler-wrapper">
-    <div class="header" @click="toggle">
-      <span class="label">{{ calculatedData.label }}</span>
-      <MoneyWithLabel label="Расход" :value="calculatedData.expense" type="expense" />
-      <MoneyWithLabel label="Доход" :value="calculatedData.income" type="income" />
-      <MoneyWithLabel label="Итог" :value="calculatedData.amount" type="auto" />
+    <div class="header" @click="toggle"  data-testid="tableMonthHead">
+      <span class="label" data-testid="tableMonthHeadDate">{{ calculatedData.label }}</span>
+      <MoneyWithLabel label="Расход" :value="calculatedData.expense" type="expense" data-testid="tableMonthHeadExpense"/>
+      <MoneyWithLabel label="Доход" :value="calculatedData.income" type="income" data-testid="tableMonthHeadIncome"/>
+      <MoneyWithLabel label="Итог" :value="calculatedData.amount" type="auto" data-testid="tableMonthHeadAmount"/>
     </div>
     <div v-if="isOpen" class="table">
       <slot></slot>

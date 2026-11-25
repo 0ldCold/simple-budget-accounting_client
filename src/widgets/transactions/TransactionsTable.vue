@@ -142,20 +142,21 @@ const table = useVueTable({ data, columns, getCoreRowModel: getCoreRowModel() })
   <div>
     <table>
       <thead>
-        <tr v-for="hg in table.getHeaderGroups()" :key="hg.id">
+        <tr v-for="hg in table.getHeaderGroups()" :key="hg.id" data-testid="tableHead">
           <th
             v-for="header in hg.headers"
             :key="header.id"
             :style="{ width: `${header.getSize()}px` }"
             :colspan="header.colSpan"
+            data-testid="tableHeadColumn"
           >
             <FlexRender :render="header.column.columnDef.header" :props="header.getContext()" />
           </th>
         </tr>
       </thead>
       <tbody>
-        <tr v-for="row in table.getRowModel().rows" :key="row.id">
-          <td v-for="cell in row.getVisibleCells()" :key="cell.id">
+        <tr v-for="row in table.getRowModel().rows" :key="row.id" data-testid="tableRow">
+          <td v-for="cell in row.getVisibleCells()" :key="cell.id" data-testid="tableRowColumn">
             <FlexRender :render="cell.column.columnDef.cell" :props="cell.getContext()" />
           </td>
         </tr>
